@@ -1,0 +1,118 @@
+.hv-page {
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: auto;
+  padding: clamp(18px, 4vw, 46px);
+  color: var(--foreground);
+  font-family: var(--font-sans, system-ui);
+}
+.hv-top,
+.hv-tools,
+.hv-tabs,
+.hv-list summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hv-top,
+.hv-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hv-page h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.hv-top p,
+.hv-theme,
+.hv-detail,
+.hv-list summary > span {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.hv-theme {
+  padding: 15px 0;
+  margin: 10px 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+.hv-top a {
+  color: var(--primary);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hv-page button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 5px 9px;
+  font: inherit;
+}
+.hv-tabs {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.hv-tabs button {
+  border-color: transparent;
+}
+.hv-tabs button[aria-pressed="true"] {
+  background: var(--secondary);
+  border-color: var(--border);
+}
+.hv-tabs small {
+  opacity: 0.72;
+}
+.hv-page input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 14px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--background);
+  color: inherit;
+  padding: 8px 10px;
+}
+.hv-list details {
+  border-bottom: 1px solid var(--border);
+}
+.hv-list summary {
+  cursor: pointer;
+  padding: 13px 4px;
+  list-style: none;
+}
+.hv-list summary::-webkit-details-marker {
+  display: none;
+}
+.hv-list summary:before {
+  content: "›";
+  color: var(--muted-foreground);
+}
+.hv-list details[open] summary:before {
+  transform: rotate(90deg);
+}
+.hv-list summary strong {
+  flex: 1;
+}
+.hv-status {
+  min-width: 72px;
+  text-align: right;
+}
+.hv-status[data-running="true"] {
+  color: var(--success, var(--foreground));
+}
+.hv-detail {
+  padding: 0 16px 13px;
+}
+.hv-detail p {
+  margin: 0 0 6px;
+}
+.hv-detail code {
+  font-family: var(--font-mono, monospace);
+}

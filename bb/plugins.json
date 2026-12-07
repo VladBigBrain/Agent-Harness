@@ -17,6 +17,18 @@
       "version": "0.5.8",
       "directory": "plugins/desktop-browser-agent",
       "enabled": true
+    },
+    {
+      "id": "harness-viewer",
+      "version": "0.1.0",
+      "directory": "plugins/harness-viewer",
+      "enabled": true
+    },
+    {
+      "id": "quota-rings",
+      "version": "0.1.0",
+      "directory": "plugins/quota-rings",
+      "enabled": true
     }
   ],
   "community": [
