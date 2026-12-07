@@ -1,0 +1,167 @@
+/* Neon Vector — cool precision, restrained cyan, readable surfaces. */
+:root,
+.light {
+  color-scheme: light;
+  --canvas: #edf3f8;
+  --ink: #152538;
+  --primary: #006b87;
+  --primary-foreground: #ffffff;
+  --muted-foreground: color-mix(in oklch, var(--ink) 76%, var(--canvas));
+  --subtle-foreground: color-mix(in oklch, var(--ink) 66%, var(--canvas));
+  --readback-foreground: color-mix(in oklch, var(--ink) 71%, var(--canvas));
+  --destructive: #ba3458;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #a32649;
+  --warning: #a66b13;
+  --warning-text: #81520a;
+  --attention: #a66b13;
+  --success: #087d68;
+  --diff-added: #087d68;
+  --diff-removed: #ba3458;
+  --pr-merged: #7754bd;
+  --file-accent: #006b87;
+  --sidebar: #e5edf5;
+  --surface-recessed: #e1eaf3;
+  --surface-raised: #f7fbff;
+  --border-seam: #c1cfde;
+  --radius: 0.4rem;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", Menlo, monospace;
+  --font-terminal: "SF Mono", Menlo, monospace;
+  --nv-grid-color: #006b8712;
+  --nv-glow-color: #008ca01a;
+  --nv-glow-secondary: #6750bd0c;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0c121d;
+  --ink: #deebf7;
+  --primary: #57d9ed;
+  --primary-foreground: #071a23;
+  --sidebar: #090f19;
+  --card: #101a28;
+  --popover: #121e2e;
+  --surface-recessed: #080e17;
+  --surface-raised: #142133;
+  --surface-scrim: #0c121df0;
+  --border: #293b51;
+  --border-hairline: #243449;
+  --border-seam: #21354b;
+  --input: #425a73;
+  --surface-selected: #57d9ed16;
+  --surface-selected-border: #57d9ed60;
+  --destructive: #ed7694;
+  --destructive-foreground: #250b16;
+  --destructive-text: #ff92ad;
+  --warning: #e9bd70;
+  --warning-text: #f1ca86;
+  --attention: #e9bd70;
+  --success: #62dcb7;
+  --diff-added: #62dcb7;
+  --diff-removed: #ed7694;
+  --pr-merged: #b79aff;
+  --file-accent: #79dcec;
+  --ansi-0: #142133;
+  --ansi-1: #ed7694;
+  --ansi-2: #62dcb7;
+  --ansi-3: #e9bd70;
+  --ansi-4: #7baaff;
+  --ansi-5: #b79aff;
+  --ansi-6: #57d9ed;
+  --ansi-7: #c0d2e5;
+  --ansi-8: #859bb3;
+  --ansi-9: #ff92ad;
+  --ansi-10: #8ae9cb;
+  --ansi-11: #f1ce91;
+  --ansi-12: #a0c2ff;
+  --ansi-13: #cbb5ff;
+  --ansi-14: #91e9f5;
+  --ansi-15: #edf6ff;
+  --ansi-bg-fg-0: #deebf7;
+  --ansi-bg-fg-1: #080e17;
+  --ansi-bg-fg-2: #080e17;
+  --ansi-bg-fg-3: #080e17;
+  --ansi-bg-fg-4: #080e17;
+  --ansi-bg-fg-5: #080e17;
+  --ansi-bg-fg-6: #080e17;
+  --ansi-bg-fg-7: #080e17;
+  --ansi-bg-fg-8: #080e17;
+  --ansi-bg-fg-9: #080e17;
+  --ansi-bg-fg-10: #080e17;
+  --ansi-bg-fg-11: #080e17;
+  --ansi-bg-fg-12: #080e17;
+  --ansi-bg-fg-13: #080e17;
+  --ansi-bg-fg-14: #080e17;
+  --ansi-bg-fg-15: #080e17;
+  --nv-grid-color: #57d9ed0e;
+  --nv-glow-color: #30cce51c;
+  --nv-glow-secondary: #9372ff10;
+}
+
+/* Fixed, click-through decoration. Edge masks keep the reading column calm.
+   Animate transforms only; no JS, remote assets, or layout animation. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2147483000;
+}
+
+body::before {
+  inset: -48px;
+  background-image:
+    linear-gradient(var(--nv-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nv-grid-color) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, #000 0%, #0009 18%, #0001 40%, #0001 72%, #000 100%);
+  animation: nv-grid-drift 36s linear infinite;
+}
+
+body::after {
+  inset: -12%;
+  background:
+    radial-gradient(ellipse at 12% 16%, var(--nv-glow-color), transparent 45%),
+    radial-gradient(ellipse at 92% 80%, var(--nv-glow-secondary), transparent 38%);
+  animation: nv-light-drift 24s ease-in-out infinite alternate;
+}
+
+button,
+a,
+[role="tab"],
+[role="menuitem"] {
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+:is(button, a, input, textarea, [role="tab"], [contenteditable="true"]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+:is(button, a, [role="tab"]):is([aria-selected="true"], [aria-current="page"]) {
+  box-shadow: inset 2px 0 0 var(--primary), 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+@keyframes nv-grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(48px, 48px, 0); }
+}
+
+@keyframes nv-light-drift {
+  from { transform: translate3d(-2%, -2%, 0); }
+  to { transform: translate3d(3%, 4%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after { animation: none; }
+  button, a, [role="tab"], [role="menuitem"] { transition: none; }
+}
+
+@media print {
+  body::before,
+  body::after { display: none; }
+}

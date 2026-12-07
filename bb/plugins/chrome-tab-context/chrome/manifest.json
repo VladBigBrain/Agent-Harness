@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Tab Context for BB",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Выбор открытых вкладок в меню @ приложения BB",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmawB0gd9sduH5Z03rq3FVjNlXKM5JGeavvZIHaZlC3WHZSOrHnoV20KNzbrHC1xFJm/pvXw8wBxK2SaIE2ocGO2AUkn0rKwLnTkRRQXTtRvKlXKFYserpcyIbrpSsV/iHke9ZOIDvWDZJ2L0lZeEF1w7hidk5nodGkfAF48cAhSuuv5gs2SynoYEN0HAFo6ft7tb+BMNXiAp+LXK/zSeFLb9UCElpuDIVeL66zZGVKsECWdbGzvmevhtMqwnzxt6Iu1sonYzPJZCYYBE17zaqxmqlBsga0w2LeRqu4ltqhMcVPx2K0AEHmWPWpIzJMRDWtyuIMbBvj5sJQq+3EUgzwIDAQAB",
+  "permissions": [
+    "tabs",
+    "nativeMessaging",
+    "scripting",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Контекст вкладки для BB"
+  },
+  "incognito": "not_allowed"
+}

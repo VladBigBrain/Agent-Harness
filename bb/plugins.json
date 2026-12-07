@@ -1,0 +1,114 @@
+{
+  "local": [
+    {
+      "id": "chat-context",
+      "version": "0.1.1",
+      "directory": "plugins/chat-context",
+      "enabled": true
+    },
+    {
+      "id": "chrome-tab-context",
+      "version": "0.1.0",
+      "directory": "plugins/chrome-tab-context",
+      "enabled": true
+    },
+    {
+      "id": "desktop-browser-agent",
+      "version": "0.5.8",
+      "directory": "plugins/desktop-browser-agent",
+      "enabled": true
+    }
+  ],
+  "community": [
+    {
+      "id": "agent-graph",
+      "version": "0.1.0",
+      "source": "git:https://github.com/nathancolgate/bb-plugin-agent-graph.git@3fd202e9af4721a240193939c0cf07eaf7094f6b",
+      "enabled": true
+    },
+    {
+      "id": "bb-sidebar",
+      "version": "0.3.18",
+      "source": "git:https://github.com/yusuf8834/bb-sidebar.git@b5cb2e3ad6c73ae24a23b36075ef822013db5f3e",
+      "enabled": true
+    },
+    {
+      "id": "claude-theme",
+      "version": "0.1.0",
+      "source": "git:https://github.com/Treo-Solutions/bb-plugin-claude-theme.git@3a10a27d8810d838914cb7247a753b1590fc8c5d",
+      "enabled": true
+    },
+    {
+      "id": "files-editor",
+      "version": "0.1.8",
+      "source": "git:https://github.com/abdoutelb/bb-plugin-files-editor.git@4f525264e9367117afa27ff3cd899914c83c1d74",
+      "enabled": true
+    },
+    {
+      "id": "genui",
+      "version": "0.3.2",
+      "source": "git:https://github.com/ComicBit/bb-plugin-genui.git@d8cac8d1781bac336214cc38981aba4a58d9c1c0",
+      "enabled": true
+    },
+    {
+      "id": "handoff",
+      "version": "0.8.2",
+      "source": "git:https://github.com/vburojevic/bb-plugin-handoff.git@184943a18c9b471027a790441559c315b9859512",
+      "enabled": true
+    },
+    {
+      "id": "session-history",
+      "version": "0.1.1",
+      "source": "git:https://github.com/neonick/bb-plugin-session-history.git@1aaf8b594b0af2cc142badf0cc2c23ddc8e3e049",
+      "enabled": true
+    }
+  ],
+  "bundled": {
+    "account-pool": false,
+    "agent-annotations": true,
+    "ask-user-question": true,
+    "automations": true,
+    "bb--composer": true,
+    "bb--git": true,
+    "bb--github-pr-status": true,
+    "bb--github-star": true,
+    "bb--mcp": false,
+    "bb--prompt-library": true,
+    "bb--provider-usage": true,
+    "bb--server-switcher": false,
+    "bb--storage-retention": false,
+    "bb-account": true,
+    "bb-ai": true,
+    "bb-guide": true,
+    "browser-automation": true,
+    "concurrency-limit": true,
+    "connect": true,
+    "custom-instructions": true,
+    "drafts": true,
+    "environment-git-worktree": true,
+    "environment-personal-workspace": true,
+    "environment-project-checkout": true,
+    "github": true,
+    "inline-vis": true,
+    "keep-awake": true,
+    "memory": true,
+    "monaco-editor": true,
+    "navigation": true,
+    "pdf-preview": true,
+    "plugin-api-docs": false,
+    "plugin-api-tester": false,
+    "provider-acp": true,
+    "provider-claude-code": true,
+    "provider-codex": true,
+    "provider-pi": true,
+    "provider-retry": true,
+    "push-notifications": true,
+    "scheduled-send": true,
+    "secrets": true,
+    "side-chat": true,
+    "simple-notes": true,
+    "tasks": true,
+    "thread-list": false,
+    "workflows": true
+  }
+}

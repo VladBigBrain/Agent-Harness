@@ -1,0 +1,9 @@
+version = 1
+
+[qwen4-35b-a3b]
+model = __MODEL_DIR__/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf
+mmproj = __MODEL_DIR__/mmproj-Qwen4-35B-A3B-Uncensored-BF16.gguf
+ctx-size = 65536
+parallel = 1
+lazy-mode = auto
+sleep-idle-seconds = 300

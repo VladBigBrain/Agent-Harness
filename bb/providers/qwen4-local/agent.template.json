@@ -1,0 +1,15 @@
+{
+  "id": "qwen4-local",
+  "displayName": "Qwen4 Local",
+  "dialect": "opencode",
+  "command": "opencode",
+  "args": [
+    "--pure",
+    "acp"
+  ],
+  "env": {
+    "OPENCODE_CONFIG": "__PROFILE_DIR__/opencode.json",
+    "OPENCODE_DISABLE_MODELS_FETCH": "1"
+  },
+  "supportsManualCompaction": true
+}

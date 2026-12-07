@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>LLAMA_CACHE</key>
+		<string>__MODEL_DIR__/bb-provider/models-cache</string>
+	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>local.bb.qwen4-35b</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__MODEL_DIR__/llama-b12973/llama-server</string>
+		<string>--host</string>
+		<string>127.0.0.1</string>
+		<string>--port</string>
+		<string>18081</string>
+		<string>--models-preset</string>
+		<string>__MODEL_DIR__/bb-provider/models.ini</string>
+		<string>--models-max</string>
+		<string>1</string>
+		<string>--offline</string>
+		<string>--no-webui</string>
+		<string>--cors-origins</string>
+		<string>localhost</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>__MODEL_DIR__/bb-provider/server.log</string>
+	<key>ThrottleInterval</key>
+	<integer>15</integer>
+	<key>WorkingDirectory</key>
+	<string>__MODEL_DIR__/bb-provider</string>
+</dict>
+</plist>

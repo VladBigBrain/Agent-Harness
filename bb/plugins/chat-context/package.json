@@ -1,0 +1,24 @@
+{
+  "name": "bb-plugin-chat-context",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "engines": { "bb": ">=0.51", "bbPluginSdk": ">=0.6.216" },
+  "bb": {
+    "name": "Контекст чатов",
+    "description": "Добавляйте локальные сессии Codex и Claude Code в контекст сообщения через @.",
+    "branding": { "icon": "MessagesSquare" },
+    "server": "./server.ts",
+    "skills": ["skills"]
+  },
+  "scripts": {
+    "build": "bb plugin build .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.216",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
